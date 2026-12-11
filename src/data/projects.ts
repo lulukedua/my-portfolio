@@ -390,7 +390,7 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
         category: "Mobile Commerce",
         role: "Flutter Developer",
         period: "2026",
-        logo: "/projects/snailywhim.svg",
+        logo: "/projects/snailywhim.png",
         accent: "pink",
         badgeText: "SW",
         mapX: 35,
