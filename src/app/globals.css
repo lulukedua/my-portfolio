@@ -104,3 +104,29 @@ body {
     transition: none;
   }
 }
+
+@keyframes experience-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-experience-marquee {
+  display: flex;
+  width: max-content;
+  animation: experience-marquee 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-experience-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-experience-marquee {
+    animation: none;
+  }
+}

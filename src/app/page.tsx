@@ -1,16 +1,19 @@
 import AboutSection from "@/components/about/AboutSection";
 import OverviewSection from "@/components/overview/OverviewSection";
+import ProjectsSection from "@/components/projects/ProjectsSection";
 import { NAV_ITEMS } from "@/data/navigation";
 
 export default function Home() {
   const remainingSections = NAV_ITEMS.filter(
-    (item) => item.id !== "home" && item.id !== "about"
+    (item) =>
+      item.id !== "home" && item.id !== "about" && item.id !== "projects"
   );
 
   return (
     <main className="min-h-screen w-full text-[#1E1B38]">
       <OverviewSection />
       <AboutSection />
+      <ProjectsSection />
 
       {remainingSections.map((section) => (
         <section
