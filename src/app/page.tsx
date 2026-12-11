@@ -1,25 +1,31 @@
+import AboutSection from "@/components/about/AboutSection";
 import OverviewSection from "@/components/overview/OverviewSection";
 import { NAV_ITEMS } from "@/data/navigation";
 
 export default function Home() {
-  const remainingSections = NAV_ITEMS.filter((item) => item.id !== "home");
+  const remainingSections = NAV_ITEMS.filter(
+    (item) => item.id !== "home" && item.id !== "about"
+  );
 
   return (
-    <main className="min-h-screen text-[#1E1B38]">
+    <main className="min-h-screen w-full text-[#1E1B38]">
       <OverviewSection />
+      <AboutSection />
 
       {remainingSections.map((section) => (
         <section
           key={section.id}
           id={section.id}
-          className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center border-t border-[#1E1B38]/10 px-6 md:pl-28"
+          className="min-h-screen w-full border-t border-[#1E1B38]/12 py-20"
         >
-          <span className="font-mono text-xs uppercase tracking-widest text-[#64748B]">
-            #{section.id}
-          </span>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight">
-            {section.label}
-          </h2>
+          <div className="mx-auto w-full max-w-[1400px] px-6 sm:px-10 md:pl-28 md:pr-12">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#1E1B38]/60">
+              #{section.id}
+            </span>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight">
+              {section.label}
+            </h2>
+          </div>
         </section>
       ))}
     </main>
