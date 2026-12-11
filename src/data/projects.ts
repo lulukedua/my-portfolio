@@ -4,10 +4,10 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
   sectionId: "projects",
   experience: {
     badgeLabel: "02 / RECENT EXPERIENCE",
-    headlinePrimary: "Little big steps,",
-    headlineItalic: "shipped in the wild.",
+    headlinePrimary: "Along",
+    headlineItalic: "the way.",
     description:
-      "Shipped in the real world. Selected industry internship and academic teaching roles where I built reliable systems and mentored peers.",
+      "A look at the roles, projects, and communities that have been part of my journey so far.",
     seeAllHref: "/experience",
     featured: {
       id: "kai-intern",

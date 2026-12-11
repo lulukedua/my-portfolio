@@ -63,16 +63,16 @@ export function RecentExperienceBlock({ data }: RecentExperienceBlockProps) {
 
   return (
     <div className="grid w-full grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
-      {/* Kolom Kiri — Headline, Deskripsi, Moving Photo Strip, & Tombol SEE ALL */}
+      {/* Kolom Kiri — Headline 1 Baris, Deskripsi, & Moving Photo Strip */}
       <div className="flex min-w-0 flex-col space-y-6 lg:col-span-5">
         <div className="inline-flex w-fit items-center gap-2 rounded-full border-2 border-[#1E1B38] bg-[#6CAAFF]/35 px-4 py-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#1E1B38] shadow-[3px_4px_0px_#1E1B38]">
           <span>✦</span>
           <span>{data.badgeLabel}</span>
         </div>
 
-        <h2 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#1E1B38] sm:text-5xl lg:text-[50px]">
+        <h2 className="whitespace-nowrap text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#1E1B38] sm:text-4xl lg:text-[42px] xl:text-[46px]">
           {data.headlinePrimary}{" "}
-          <span className="block font-serif font-bold italic tracking-normal">
+          <span className="font-serif font-bold italic tracking-normal">
             {data.headlineItalic}
           </span>
         </h2>
@@ -81,7 +81,7 @@ export function RecentExperienceBlock({ data }: RecentExperienceBlockProps) {
           {data.description}
         </p>
 
-        {/* Moving Photo Strip (tanpa backdrop-blur agar GPU ringan saat marquee berjalan) */}
+        {/* Moving Photo Strip */}
         <div className="w-full overflow-hidden rounded-[24px] border-2 border-[#1E1B38] bg-white/90 p-2.5 shadow-[4px_5px_0px_#1E1B38]">
           <div className="animate-experience-marquee gap-2.5">
             {marqueeItems.map((photo, idx) => (
@@ -91,17 +91,6 @@ export function RecentExperienceBlock({ data }: RecentExperienceBlockProps) {
               />
             ))}
           </div>
-        </div>
-
-        {/* Tombol SEE ALL -> Masuk ke halaman /experience */}
-        <div className="pt-1">
-          <Link
-            href={data.seeAllHref}
-            className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#1E1B38] bg-[#F6FF02] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#1E1B38] shadow-[4px_5px_0px_#1E1B38] transition-transform hover:-translate-y-0.5 active:translate-y-0"
-          >
-            <span>SEE ALL</span>
-            <span>→</span>
-          </Link>
         </div>
       </div>
 

@@ -3,8 +3,8 @@ import { ExperienceContent } from "@/types/experience";
 export const EXPERIENCE_DATA: ExperienceContent = {
   sectionId: "experience",
   label: "02 / RECENT EXPERIENCE",
-  headlinePrimary: "Little big steps,",
-  headlineItalic: "shipped in the wild.",
+  headlinePrimary: "Along",
+  headlineItalic: "the way.",
   description:
     "Selected academic, engineering, and community roles where I built systems, mentored peers, and delivered real-world digital products.",
   items: [
