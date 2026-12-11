@@ -1,7 +1,7 @@
 import { FloatingNavConfig, NavItem } from "@/types/navigation";
 
 export const NAV_SCROLL_CONFIG: FloatingNavConfig = {
-  revealThreshold: 120, // Dock baru muncul setelah scroll melewati 120px
+  revealThreshold: 120,
   viewportOffsetRatio: 0.4,
 };
 
@@ -23,12 +23,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Projects",
     href: "#projects",
     icon: "briefcase",
-  },
-  {
-    id: "messages",
-    label: "Phoning Log",
-    href: "#messages",
-    icon: "message",
   },
   {
     id: "contact",

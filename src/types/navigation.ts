@@ -1,6 +1,6 @@
-export type SectionId = "home" | "about" | "projects" | "messages" | "contact";
+export type SectionId = "home" | "about" | "projects" | "contact";
 
-export type NavIconKey = "grid" | "user" | "briefcase" | "message" | "mail";
+export type NavIconKey = "grid" | "user" | "briefcase" | "mail";
 
 export interface NavItem {
   id: SectionId;

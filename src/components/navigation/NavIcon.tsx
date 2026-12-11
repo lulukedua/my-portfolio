@@ -42,12 +42,6 @@ export function NavIcon({ name, className = "w-5 h-5" }: NavIconProps) {
           <path d="M9 7v12M15 7v12" />
         </svg>
       );
-    case "message":
-      return (
-        <svg {...sharedProps}>
-          <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5v-13Z" />
-        </svg>
-      );
     case "mail":
       return (
         <svg {...sharedProps}>
