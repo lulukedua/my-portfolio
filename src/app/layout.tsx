@@ -29,6 +29,26 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Lu'lu' Luthfiah — Software Engineer",
   description: "IT Portfolio of Lu'lu' Luthfiah",
+  icons: {
+    icon: [
+      {
+        url: "/ubeee.svg",
+        type: "image/svg+xml",
+      },
+    ],
+    shortcut: "/ubeee.svg",
+    apple: "/ubeee.svg",
+  },
+  openGraph: {
+    title: "Lu'lu' Luthfiah — Software Engineer",
+    description: "IT Portfolio of Lu'lu' Luthfiah",
+    images: [
+      {
+        url: "/ubeee.svg",
+        alt: "Lu'lu' Luthfiah Portfolio Icon",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
