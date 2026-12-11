@@ -106,9 +106,7 @@ function ProjectPreviewGallery({ project }: { project: ProjectMapPin }) {
               src={src}
               alt={`${project.title} preview ${idx + 1}`}
               draggable={false}
-              onError={() =>
-                setFailedMap((prev) => ({ ...prev, [idx]: true }))
-              }
+              onError={() => setFailedMap((prev) => ({ ...prev, [idx]: true }))}
               className="h-full w-full object-cover select-none"
             />
           ) : (
@@ -130,6 +128,7 @@ function ProjectPreviewGallery({ project }: { project: ProjectMapPin }) {
 export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
   const {
     viewportRef,
+    canvasRef,
     selectedProject,
     activeTab,
     setActiveTab,
@@ -175,7 +174,8 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
         </div>
 
         <p className="font-mono text-xs font-semibold text-[#1E1B38]/75">
-          {data.projects.length} interactive pins · Drag map to pan or click any pin
+          {data.projects.length} interactive pins · Drag map to pan or click any
+          pin
         </p>
       </div>
 
@@ -190,6 +190,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
       >
         {/* Camera Viewport */}
         <div
+          ref={canvasRef}
           style={{
             transform: cameraTransform,
             transformOrigin: "50% 50%",
@@ -311,10 +312,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <ProjectPinBadge
-                    project={project}
-                    isSelected={isSelected}
-                  />
+                  <ProjectPinBadge project={project} isSelected={isSelected} />
 
                   <span
                     className={`whitespace-nowrap rounded-full border-[1.5px] border-[#1E1B38] px-3 py-1 text-xs font-extrabold tracking-tight shadow-[2px_3px_0px_#1E1B38] transition-colors ${
@@ -506,13 +504,17 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
 
                     <div className="space-y-2 rounded-2xl border border-[#1E1B38]/15 bg-[#F8FAFC] p-3.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[#1E1B38]/60">ROLE</span>
+                        <span className="font-mono text-[#1E1B38]/60">
+                          ROLE
+                        </span>
                         <span className="font-bold text-[#1E1B38]">
                           {selectedProject.role}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[#1E1B38]/60">YEAR</span>
+                        <span className="font-mono text-[#1E1B38]/60">
+                          YEAR
+                        </span>
                         <span className="font-bold text-[#1E1B38]">
                           {selectedProject.period}
                         </span>

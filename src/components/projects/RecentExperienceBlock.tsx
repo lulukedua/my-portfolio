@@ -41,6 +41,8 @@ function ActivityPhotoTile({ photo }: { photo: ExperienceGalleryPhoto }) {
         <img
           src={currentSrc}
           alt={photo.alt}
+          loading="lazy"
+          decoding="async"
           draggable={false}
           onError={handleImageError}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 select-none"
@@ -79,8 +81,8 @@ export function RecentExperienceBlock({ data }: RecentExperienceBlockProps) {
           {data.description}
         </p>
 
-        {/* Moving Photo Strip (5 Foto dari public/exp/image1.png - image5.png) */}
-        <div className="w-full overflow-hidden rounded-[24px] border-2 border-[#1E1B38] bg-white/70 p-2.5 shadow-[4px_5px_0px_#1E1B38] backdrop-blur-sm">
+        {/* Moving Photo Strip (tanpa backdrop-blur agar GPU ringan saat marquee berjalan) */}
+        <div className="w-full overflow-hidden rounded-[24px] border-2 border-[#1E1B38] bg-white/90 p-2.5 shadow-[4px_5px_0px_#1E1B38]">
           <div className="animate-experience-marquee gap-2.5">
             {marqueeItems.map((photo, idx) => (
               <ActivityPhotoTile
@@ -133,7 +135,7 @@ export function RecentExperienceBlock({ data }: RecentExperienceBlockProps) {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              <span className="rounded-full border border-white/25 bg-white/15 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+              <span className="rounded-full border border-white/25 bg-white/15 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
                 {data.featured.period}
               </span>
             </div>
@@ -160,6 +162,8 @@ export function RecentExperienceBlock({ data }: RecentExperienceBlockProps) {
                 <img
                   src={card.logo}
                   alt="Logo Universitas Muhammadiyah Yogyakarta"
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className="h-full w-full object-contain select-none"
                 />
