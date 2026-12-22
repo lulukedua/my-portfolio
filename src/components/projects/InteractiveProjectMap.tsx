@@ -192,9 +192,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
               type="button"
               onClick={() => selectProject(project.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0px_#1E1B38] transition-colors ${
-                active
-                  ? "bg-[#1E1B38] text-white"
-                  : "bg-white text-[#1E1B38]"
+                active ? "bg-[#1E1B38] text-white" : "bg-white text-[#1E1B38]"
               }`}
             >
               <SidebarProjectIcon project={project} />
@@ -430,6 +428,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
 
                     <div className="mt-2.5 flex items-center gap-2.5">
                       <ProjectPinBadge
+                        key={selectedProject.id}
                         project={selectedProject}
                         isSelected={false}
                       />
@@ -607,7 +606,11 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
         </div>
 
         {/* Kontrol Zoom & Reset Peta di Sudut Kanan Bawah */}
-        <div className="absolute bottom-4 right-4 z-30 flex flex-col gap-2 sm:bottom-5 sm:right-5">
+        <div
+          className={`absolute bottom-4 right-4 z-30 flex-col gap-2 sm:bottom-5 sm:right-5 ${
+            selectedProject ? "hidden sm:flex" : "flex"
+          }`}
+        >
           <button
             type="button"
             onClick={resetCamera}
@@ -694,7 +697,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
             <div className="mt-6">
               <a
                 href={`mailto:lululuthfiah54@gmail.com?subject=${encodeURIComponent(
-                  `Code Walkthrough Request — ${privateRepoProject.title}`
+                  `Code Walkthrough Request — ${privateRepoProject.title}`,
                 )}`}
                 className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E1B38] bg-[#1E1B38] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-[3px_4px_0px_#1E1B38] transition-transform hover:-translate-y-0.5"
               >

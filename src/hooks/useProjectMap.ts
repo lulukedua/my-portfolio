@@ -3,6 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ProjectDrawerTab, ProjectMapPin } from "@/types/projects";
 
+function clampPan(x: number, y: number, zoom: number) {
+  const maxOffset = Math.max(0, ((zoom - 1) / 2) * 100);
+  return {
+    x: Math.max(-maxOffset, Math.min(maxOffset, x)),
+    y: Math.max(-maxOffset, Math.min(maxOffset, y)),
+  };
+}
+
 export function useProjectMap(projects: readonly ProjectMapPin[]) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLDivElement | null>(null);
@@ -41,20 +49,19 @@ export function useProjectMap(projects: readonly ProjectMapPin[]) {
     selectedIndex >= 0 ? projects[selectedIndex] : null;
 
   const focusPin = useCallback((pin: ProjectMapPin) => {
-    const targetViewportX = 72;
+    const nextZoom = 1.45;
+    // Geser fokus ke kanan sedikit supaya tidak ketutup sidebar/drawer di desktop
+    const targetViewportX = 68;
     const targetViewportY = 50;
 
-    const rawPanX = (targetViewportX - pin.mapX) * 0.72;
-    const rawPanY = (targetViewportY - pin.mapY) * 0.72;
+    const rawPanX = (targetViewportX - pin.mapX) * 0.85;
+    const rawPanY = (targetViewportY - pin.mapY) * 0.85;
 
-    const nextPan = {
-      x: Math.max(-55, Math.min(55, rawPanX)),
-      y: Math.max(-55, Math.min(55, rawPanY)),
-    };
+    const nextPan = clampPan(rawPanX, rawPanY, nextZoom);
 
     livePanRef.current = nextPan;
+    setZoomLevel(nextZoom);
     setPan(nextPan);
-    setZoomLevel((prev) => (prev < 1.25 ? 1.35 : prev));
   }, []);
 
   const selectProject = useCallback(
@@ -95,11 +102,27 @@ export function useProjectMap(projects: readonly ProjectMapPin[]) {
   }, [focusPin, projects, selectedIndex]);
 
   const zoomIn = useCallback(() => {
-    setZoomLevel((prev) => Math.min(2.1, Number((prev + 0.25).toFixed(2))));
+    setZoomLevel((prev) => {
+      const next = Math.min(2.1, Number((prev + 0.25).toFixed(2)));
+      setPan((p) => {
+        const clamped = clampPan(p.x, p.y, next);
+        livePanRef.current = clamped;
+        return clamped;
+      });
+      return next;
+    });
   }, []);
 
   const zoomOut = useCallback(() => {
-    setZoomLevel((prev) => Math.max(1, Number((prev - 0.25).toFixed(2))));
+    setZoomLevel((prev) => {
+      const next = Math.max(1, Number((prev - 0.25).toFixed(2)));
+      setPan((p) => {
+        const clamped = clampPan(p.x, p.y, next);
+        livePanRef.current = clamped;
+        return clamped;
+      });
+      return next;
+    });
   }, []);
 
   const resetCamera = useCallback(() => {
@@ -135,11 +158,14 @@ export function useProjectMap(projects: readonly ProjectMapPin[]) {
       const deltaX = ((event.clientX - state.startClientX) / rect.width) * 100;
       const deltaY = ((event.clientY - state.startClientY) / rect.height) * 100;
 
-      const nextX = Math.max(-55, Math.min(55, state.originPanX + deltaX));
-      const nextY = Math.max(-55, Math.min(55, state.originPanY + deltaY));
+      const clamped = clampPan(
+        state.originPanX + deltaX,
+        state.originPanY + deltaY,
+        zoomLevel
+      );
 
-      livePanRef.current = { x: nextX, y: nextY };
-      canvasRef.current.style.transform = `translate3d(${nextX.toFixed(2)}%, ${nextY.toFixed(2)}%, 0) scale(${zoomLevel})`;
+      livePanRef.current = clamped;
+      canvasRef.current.style.transform = `translate3d(${clamped.x.toFixed(2)}%, ${clamped.y.toFixed(2)}%, 0) scale(${zoomLevel})`;
     },
     [zoomLevel]
   );
