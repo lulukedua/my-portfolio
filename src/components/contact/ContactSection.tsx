@@ -7,6 +7,8 @@ interface ContactSectionProps {
   data: ContactSectionContent;
 }
 
+export const CV_URL = process.env.NEXT_PUBLIC_CV_URL;
+
 function SocialSvgIcon({ type }: { type: SocialIconKey }) {
   if (type === "linkedin") {
     return (
@@ -219,20 +221,45 @@ export function ContactSection({ data }: ContactSectionProps) {
           </div>
 
           {/* Bottom Bar: Hanya Ikon LinkedIn & GitHub */}
-          <div className="relative z-10 mt-10 flex items-center gap-3 border-t-2 border-[#1E1B38]/12 pt-7">
-            {data.socials.map((social) => (
-              <a
-                key={social.id}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                title={social.label}
-                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#1E1B38] bg-white text-[#1E1B38] shadow-[3px_4px_0px_#1E1B38] transition-all hover:-translate-y-0.5 hover:bg-[#F9D0CE]"
+          <div className="relative z-10 mt-10 flex flex-wrap items-center justify-between gap-4 border-t-2 border-[#1E1B38]/12 pt-7">
+            <div className="flex items-center gap-3">
+              {data.socials.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#1E1B38] bg-white text-[#1E1B38] shadow-[3px_4px_0px_#1E1B38] transition-all hover:-translate-y-0.5 hover:bg-[#F9D0CE]"
+                >
+                  <SocialSvgIcon type={social.icon} />
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={CV_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#1E1B38] bg-white px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#1E1B38] shadow-[3px_4px_0px_#1E1B38] transition-all hover:-translate-y-0.5 hover:bg-[#F6FF02]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                className="h-4 w-4"
+                aria-hidden="true"
               >
-                <SocialSvgIcon type={social.icon} />
-              </a>
-            ))}
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                />
+              </svg>
+              <span>Download CV</span>
+            </a>
           </div>
         </div>
 
