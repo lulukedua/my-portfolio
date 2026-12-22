@@ -235,10 +235,11 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "Google OAuth",
         ],
         previewImages: [
-          "/projects/temulapak-1.png",
-          "/projects/temulapak-2.png",
+          "/projects/ss/temulapak/1.png",
+          "/projects/ss/temulapak/2.png",
         ],
         liveUrl: "https://temu-lapak.vercel.app",
+        githubUrl: "https://github.com/TemuLapak/temulapak-fe", 
       },
       {
         id: "arabic-tour-dalili",
@@ -262,7 +263,11 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "Cloud media storage and structured destination guides on Supabase",
         ],
         techStack: ["Flutter", "Dart", "Supabase", "PostGIS", "OpenStreetMap"],
-        previewImages: ["/projects/dalili-1.png", "/projects/dalili-2.png"],
+        previewImages: [
+          "/projects/ss/arabic-tour-dalili/1.png",
+          "/projects/ss/arabic-tour-dalili/2.png",
+        ],
+        githubUrl: "https://github.com/lulultfh/arabic_tour", 
       },
       {
         id: "workplan",
@@ -292,7 +297,11 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "Sequelize",
           "MySQL",
         ],
-        previewImages: ["/projects/workplan-1.png", "/projects/workplan-2.png"],
+        previewImages: [
+          "/projects/ss/workplan/1.png",
+          "/projects/ss/workplan/2.png",
+        ],
+        githubUrl: "",
       },
       {
         id: "minatku",
@@ -316,7 +325,11 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "Clear breakdown of IT concentration paths and course roadmaps",
         ],
         techStack: ["HTML5", "CSS3", "JavaScript"],
-        previewImages: ["/projects/minatku-1.png", "/projects/minatku-2.png"],
+        previewImages: [
+          "/projects/ss/minatku/1.png",
+          "/projects/ss/minatku/2.png",
+        ],
+        githubUrl: "https://github.com/lulultfh/minatKu", 
       },
       {
         id: "whimsywhisk",
@@ -347,9 +360,10 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "MySQL",
         ],
         previewImages: [
-          "/projects/whimsywhisk-1.png",
-          "/projects/whimsywhisk-2.png",
+          "/projects/ss/whimsywhisk/1.png",
+          "/projects/ss/whimsywhisk/2.png",
         ],
+        githubUrl: "https://github.com/lulultfh/WhimsyWhisk", 
       },
       {
         id: "butter-and-bliss",
@@ -372,16 +386,12 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "RESTful Express.js backend connected to structured MySQL tables",
           "End-to-end cart, checkout flow, and product administration",
         ],
-        techStack: [
-          "Next.js",
-          "Tailwind CSS",
-          "Express.js",
-          "MySQL",
-        ],
+        techStack: ["Next.js", "Tailwind CSS", "Express.js", "MySQL"],
         previewImages: [
-          "/projects/butterbliss-1.png",
-          "/projects/butterbliss-2.png",
+          "/projects/ss/butter-and-bliss/1.png",
+          "/projects/ss/butter-and-bliss/2.png",
         ],
+        githubUrl: "https://github.com/lulultfh/ButterandBliss",
       },
       {
         id: "snailywhim",
@@ -406,9 +416,10 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
         ],
         techStack: ["Flutter", "Dart", "Supabase", "Midtrans"],
         previewImages: [
-          "/projects/snailywhim-1.png",
-          "/projects/snailywhim-2.png",
+          "/projects/ss/snailywhim/1.png",
+          "/projects/ss/snailywhim/2.png",
         ],
+        githubUrl: "https://github.com/lulultfh/SnailyWhim",
       },
       {
         id: "vox-voting",
@@ -438,7 +449,11 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "MetaMask",
           "Supabase",
         ],
-        previewImages: ["/projects/vox-1.png", "/projects/vox-2.png"],
+        previewImages: [
+          "/projects/ss/vox-voting/1.png",
+          "/projects/ss/vox-voting/2.png",
+        ],
+        githubUrl: "", 
       },
       {
         id: "salsabila-edutrack",
@@ -462,7 +477,11 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "Powered by Laravel and Supabase PostgreSQL backend",
         ],
         techStack: ["Laravel", "Blade", "Tailwind CSS", "Supabase PostgreSQL"],
-        previewImages: ["/projects/edutrack-1.png", "/projects/edutrack-2.png"],
+        previewImages: [
+          "/projects/ss/salsabila-edutrack/1.png",
+          "/projects/ss/salsabila-edutrack/2.png",
+        ],
+        githubUrl: "",
       },
       {
         id: "bikksa-counseling",
@@ -493,7 +512,11 @@ export const PROJECTS_DATA: ProjectsSectionContent = {
           "OpenAI Whisper",
           "Gemini API",
         ],
-        previewImages: ["/projects/bikksa-1.png", "/projects/bikksa-2.png"],
+        previewImages: [
+          "/projects/ss/bikksa-counseling/1.png",
+          "/projects/ss/bikksa-counseling/2.png",
+        ],
+        githubUrl: "", 
       },
     ],
   },

@@ -51,7 +51,6 @@ export interface ProjectMapPin {
   logo?: string;
   accent: AccentTone;
   badgeText: string;
-  /** Koordinat persentase pada kanvas peta (0 - 100) */
   mapX: number;
   mapY: number;
   bubbleNote: string;
@@ -60,6 +59,7 @@ export interface ProjectMapPin {
   techStack: readonly string[];
   previewImages: readonly string[];
   liveUrl?: string;
+  githubUrl?: string;
 }
 
 export type ProjectDrawerTab = "overview" | "stack" | "highlights";

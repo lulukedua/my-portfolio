@@ -9,10 +9,12 @@ import {
   ProjectsSectionContent,
 } from "@/types/projects";
 
+
 interface InteractiveProjectMapProps {
   data: ProjectsSectionContent["mapShowcase"];
 }
 
+// const [privateRepoProject, setPrivateRepoProject] = useState<ProjectMapPin | null>(null);
 const PIN_BG_MAP: Record<AccentTone, string> = {
   green: "bg-[#5DE101]",
   blue: "bg-[#6CAAFF]",
@@ -126,6 +128,7 @@ function ProjectPreviewGallery({ project }: { project: ProjectMapPin }) {
 }
 
 export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
+  const [privateRepoProject, setPrivateRepoProject] = useState<ProjectMapPin | null>(null);
   const {
     viewportRef,
     canvasRef,
@@ -428,37 +431,56 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
                   </button>
                 </div>
 
-                {/* Tombol Next Stop / Previous / Live Link */}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={goNextStop}
-                    className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] bg-[#5DE101] px-3.5 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] transition-transform hover:-translate-y-0.5"
-                  >
-                    <span>Next Stop</span>
-                    <span>→</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={goPreviousStop}
-                    className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-white px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] hover:bg-[#EDF5FF]"
-                  >
-                    <span>←</span>
-                    <span>Previous</span>
-                  </button>
-
-                  {selectedProject.liveUrl && (
-                    <a
-                      href={selectedProject.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-[#F6FF02] px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] hover:underline"
+                    <button
+                      type="button"
+                      onClick={goPreviousStop}
+                      className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-white px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] hover:bg-[#EDF5FF]"
                     >
-                      <span>Live ↗</span>
-                    </a>
-                  )}
-                </div>
+                      <span>←</span>
+                      <span>Previous</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={goNextStop}
+                      className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] bg-[#5DE101] px-3.5 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] transition-transform hover:-translate-y-0.5"
+                    >
+                      <span>Next Stop</span>
+                      <span>→</span>
+                    </button>
+
+                    {selectedProject.liveUrl && (
+                      <a
+                        href={selectedProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-[#F6FF02] px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] hover:underline"
+                      >
+                        <span>Live ↗</span>
+                      </a>
+                    )}
+
+                    {selectedProject.githubUrl ? (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-[#1E1B38] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-[2px_2px_0px_#1E1B38] transition-colors hover:bg-[#3B3663]"
+                      >
+                        <span>GitHub ↗</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setPrivateRepoProject(selectedProject)}
+                        className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] bg-[#EDF5FF] px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] transition-colors hover:bg-[#F9D0CE]"
+                      >
+                        <span>🔒</span>
+                        <span>GitHub</span>
+                      </button>
+                    )}
+                  </div>
               </div>
 
               {/* Body Drawer Scrollable */}
@@ -595,6 +617,72 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
           </div>
         </div>
       </div>
+      {/* Pop-up / Modal untuk Private Repository */}
+      {privateRepoProject && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B38]/40 p-4 backdrop-blur-[2px]"
+          onClick={() => setPrivateRepoProject(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="private-repo-title"
+        >
+          <div
+            className="relative w-full max-w-md rounded-[28px] border-[3px] border-[#1E1B38] bg-gradient-to-br from-white via-[#FDECEF] to-[#F9D0CE] p-6 shadow-[8px_10px_0px_#1E1B38] sm:p-7"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header Modal */}
+            <div className="flex items-start justify-between gap-4">
+              <div className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#1E1B38] bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38]">
+                <span>🔒</span>
+                <span>PRIVATE REPOSITORY</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setPrivateRepoProject(null)}
+                aria-label="Close modal"
+                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#1E1B38] bg-white font-mono text-xs font-bold text-[#1E1B38] transition-colors hover:bg-[#F6FF02]"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Konten */}
+            <h3
+              id="private-repo-title"
+              className="mt-4 text-2xl font-extrabold tracking-tight text-[#1E1B38]"
+            >
+              {privateRepoProject.title}
+            </h3>
+
+            <p className="mt-2 text-sm leading-relaxed text-[#1E1B38]/85">
+              Source code untuk project ini bersifat{" "}
+              <span className="font-bold">private</span> (misalnya karena
+              terkait proyek internal, klien, atau pengembangan skripsi yang
+              masih berlangsung).
+            </p>
+
+            <p className="mt-2 text-xs leading-relaxed text-[#1E1B38]/70">
+              Tertarik melihat arsitektur atau walkthrough kodenya? Kamu bisa
+              langsung hubungi aku lewat email untuk diskusi teknis lebih
+              lanjut.
+            </p>
+
+            {/* Aksi */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:lululuthfiah54@gmail.com?subject=${encodeURIComponent(
+                  `Code Walkthrough Request — ${privateRepoProject.title}`
+                )}`}
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E1B38] bg-[#1E1B38] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-[3px_4px_0px_#1E1B38] transition-transform hover:-translate-y-0.5"
+              >
+                <span>Request Walkthrough</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
