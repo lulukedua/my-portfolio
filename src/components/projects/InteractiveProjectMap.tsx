@@ -681,9 +681,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
 
             <p className="mt-2 text-sm leading-relaxed text-[#1E1B38]/85">
               Source code untuk project ini bersifat{" "}
-              <span className="font-bold">private</span> (misalnya karena
-              terkait proyek internal, klien, atau pengembangan skripsi yang
-              masih berlangsung).
+              <span className="font-bold">private</span>
             </p>
 
             <p className="mt-2 text-xs leading-relaxed text-[#1E1B38]/70">
