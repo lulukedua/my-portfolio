@@ -51,10 +51,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      {
-        url: "/ubeee.svg",
-        type: "image/svg+xml",
-      },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/ubeee.svg", type: "image/svg+xml" },
+      { url: "/ubeee.png", type: "image/png", sizes: "192x192" },
     ],
     shortcut: "/ubeee.svg",
     apple: "/ubeee.svg",
