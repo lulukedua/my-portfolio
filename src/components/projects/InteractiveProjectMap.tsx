@@ -9,12 +9,10 @@ import {
   ProjectsSectionContent,
 } from "@/types/projects";
 
-
 interface InteractiveProjectMapProps {
   data: ProjectsSectionContent["mapShowcase"];
 }
 
-// const [privateRepoProject, setPrivateRepoProject] = useState<ProjectMapPin | null>(null);
 const PIN_BG_MAP: Record<AccentTone, string> = {
   green: "bg-[#5DE101]",
   blue: "bg-[#6CAAFF]",
@@ -128,7 +126,9 @@ function ProjectPreviewGallery({ project }: { project: ProjectMapPin }) {
 }
 
 export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
-  const [privateRepoProject, setPrivateRepoProject] = useState<ProjectMapPin | null>(null);
+  const [privateRepoProject, setPrivateRepoProject] =
+    useState<ProjectMapPin | null>(null);
+
   const {
     viewportRef,
     canvasRef,
@@ -161,7 +161,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
   return (
     <div className="w-full">
       {/* Header Sub-Section Selected Projects */}
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div>
           <div className="inline-flex w-fit items-center gap-2 rounded-full border-2 border-[#1E1B38] bg-[#5DE101] px-4 py-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#1E1B38] shadow-[3px_4px_0px_#1E1B38]">
             <span>✦</span>
@@ -182,12 +182,34 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
         </p>
       </div>
 
+      {/* Mobile Project Selector — Scroll Horizontal (Hanya tampil di HP/Tablet) */}
+      <div className="mb-3 flex gap-2 overflow-x-auto pb-2 lg:hidden">
+        {data.projects.map((project) => {
+          const active = selectedProject?.id === project.id;
+          return (
+            <button
+              key={project.id}
+              type="button"
+              onClick={() => selectProject(project.id)}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0px_#1E1B38] transition-colors ${
+                active
+                  ? "bg-[#1E1B38] text-white"
+                  : "bg-white text-[#1E1B38]"
+              }`}
+            >
+              <SidebarProjectIcon project={project} />
+              <span>{project.title}</span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Interactive Draggable Map Stage */}
       <div
         ref={viewportRef}
         {...mapDragHandlers}
         style={{ touchAction: "none" }}
-        className={`relative h-[680px] w-full overflow-hidden rounded-[34px] border-[3px] border-[#1E1B38] bg-[#FAF6F0] shadow-[8px_10px_0px_#1E1B38] select-none sm:h-[720px] ${
+        className={`relative h-[500px] w-full overflow-hidden rounded-[28px] border-[3px] border-[#1E1B38] bg-[#FAF6F0] shadow-[6px_8px_0px_#1E1B38] select-none sm:h-[620px] sm:rounded-[34px] sm:shadow-[8px_10px_0px_#1E1B38] lg:h-[720px] ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -317,8 +339,9 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
                 <div className="flex items-center gap-2">
                   <ProjectPinBadge project={project} isSelected={isSelected} />
 
+                  {/* Label hanya tampil di tablet/desktop biar tidak saling tabrak di mobile */}
                   <span
-                    className={`whitespace-nowrap rounded-full border-[1.5px] border-[#1E1B38] px-3 py-1 text-xs font-extrabold tracking-tight shadow-[2px_3px_0px_#1E1B38] transition-colors ${
+                    className={`hidden whitespace-nowrap rounded-full border-[1.5px] border-[#1E1B38] px-3 py-1 text-xs font-extrabold tracking-tight shadow-[2px_3px_0px_#1E1B38] transition-colors md:inline-block ${
                       isSelected
                         ? "bg-[#1E1B38] text-white"
                         : "bg-white/95 text-[#1E1B38] group-hover:bg-[#F6FF02]"
@@ -348,8 +371,8 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
         </div>
 
         {/* Left Floating Sidebar Window + Slide-Out Project Drawer */}
-        <div className="pointer-events-none absolute bottom-4 left-4 top-4 z-40 flex max-w-[calc(100%-2rem)] items-stretch gap-3">
-          {/* Window 1: Daftar Project */}
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 top-3 z-40 flex items-stretch gap-3 sm:inset-x-auto sm:bottom-4 sm:left-4 sm:top-4 sm:max-w-[calc(100%-2rem)]">
+          {/* Window 1: Daftar Project (Desktop Only) */}
           <aside className="pointer-events-auto hidden w-[235px] shrink-0 flex-col overflow-hidden rounded-[24px] border-[2.5px] border-[#1E1B38] bg-white/95 shadow-[5px_6px_0px_#1E1B38] backdrop-blur-md lg:flex">
             <div className="flex items-center justify-between border-b-2 border-[#1E1B38]/12 px-4 py-3">
               <div className="flex items-center gap-1.5">
@@ -386,10 +409,10 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
 
           {/* Window 2: Slide-Out Detail Card Saat Pin / Project Diklik */}
           {selectedProject && (
-            <div className="pointer-events-auto flex w-[340px] max-w-full flex-col overflow-hidden rounded-[26px] border-[2.5px] border-[#1E1B38] bg-white shadow-[6px_8px_0px_#1E1B38] sm:w-[390px]">
+            <div className="pointer-events-auto flex w-full flex-col overflow-hidden rounded-[22px] border-[2.5px] border-[#1E1B38] bg-white shadow-[5px_6px_0px_#1E1B38] sm:w-[390px] sm:rounded-[26px] sm:shadow-[6px_8px_0px_#1E1B38]">
               {/* Top Header Bar */}
               <div
-                className={`border-b-2 border-[#1E1B38] bg-gradient-to-r ${GRADIENT_BG_MAP[selectedProject.accent]} p-5`}
+                className={`border-b-2 border-[#1E1B38] bg-gradient-to-r ${GRADIENT_BG_MAP[selectedProject.accent]} p-4 sm:p-5`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -411,7 +434,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
                         isSelected={false}
                       />
                       <div>
-                        <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-[#1E1B38]">
+                        <h3 className="text-xl font-extrabold leading-tight tracking-tight text-[#1E1B38] sm:text-2xl">
                           {selectedProject.title}
                         </h3>
                         <p className="text-xs font-semibold text-[#1E1B38]/80">
@@ -431,60 +454,60 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
                   </button>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2">
+                <div className="mt-3.5 flex flex-wrap items-center gap-2 sm:mt-4">
+                  <button
+                    type="button"
+                    onClick={goPreviousStop}
+                    className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-white px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] hover:bg-[#EDF5FF]"
+                  >
+                    <span>←</span>
+                    <span>Previous</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={goNextStop}
+                    className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] bg-[#5DE101] px-3.5 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] transition-transform hover:-translate-y-0.5"
+                  >
+                    <span>Next Stop</span>
+                    <span>→</span>
+                  </button>
+
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-[#F6FF02] px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] hover:underline"
+                    >
+                      <span>Live ↗</span>
+                    </a>
+                  )}
+
+                  {selectedProject.githubUrl ? (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-[#1E1B38] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-[2px_2px_0px_#1E1B38] transition-colors hover:bg-[#3B3663]"
+                    >
+                      <span>GitHub ↗</span>
+                    </a>
+                  ) : (
                     <button
                       type="button"
-                      onClick={goPreviousStop}
-                      className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-white px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] hover:bg-[#EDF5FF]"
+                      onClick={() => setPrivateRepoProject(selectedProject)}
+                      className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] bg-[#EDF5FF] px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] transition-colors hover:bg-[#F9D0CE]"
                     >
-                      <span>←</span>
-                      <span>Previous</span>
+                      <span>🔒</span>
+                      <span>GitHub</span>
                     </button>
-
-                    <button
-                      type="button"
-                      onClick={goNextStop}
-                      className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] bg-[#5DE101] px-3.5 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] transition-transform hover:-translate-y-0.5"
-                    >
-                      <span>Next Stop</span>
-                      <span>→</span>
-                    </button>
-
-                    {selectedProject.liveUrl && (
-                      <a
-                        href={selectedProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-[#F6FF02] px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] hover:underline"
-                      >
-                        <span>Live ↗</span>
-                      </a>
-                    )}
-
-                    {selectedProject.githubUrl ? (
-                      <a
-                        href={selectedProject.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#1E1B38] bg-[#1E1B38] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-[2px_2px_0px_#1E1B38] transition-colors hover:bg-[#3B3663]"
-                      >
-                        <span>GitHub ↗</span>
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setPrivateRepoProject(selectedProject)}
-                        className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#1E1B38] bg-[#EDF5FF] px-3 py-1 font-mono text-[11px] font-bold text-[#1E1B38] shadow-[2px_2px_0px_#1E1B38] transition-colors hover:bg-[#F9D0CE]"
-                      >
-                        <span>🔒</span>
-                        <span>GitHub</span>
-                      </button>
-                    )}
-                  </div>
+                  )}
+                </div>
               </div>
 
               {/* Body Drawer Scrollable */}
-              <div className="flex-1 space-y-4 overflow-y-auto p-5">
+              <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
                 <ProjectPreviewGallery project={selectedProject} />
 
                 {/* Tabs (Overview / Tech Stack / Highlights) */}
@@ -584,7 +607,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
         </div>
 
         {/* Kontrol Zoom & Reset Peta di Sudut Kanan Bawah */}
-        <div className="absolute bottom-5 right-5 z-30 flex flex-col gap-2">
+        <div className="absolute bottom-4 right-4 z-30 flex flex-col gap-2 sm:bottom-5 sm:right-5">
           <button
             type="button"
             onClick={resetCamera}
@@ -617,6 +640,7 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
           </div>
         </div>
       </div>
+
       {/* Pop-up / Modal untuk Private Repository */}
       {privateRepoProject && (
         <div
@@ -669,12 +693,12 @@ export function InteractiveProjectMap({ data }: InteractiveProjectMapProps) {
             </p>
 
             {/* Aksi */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            <div className="mt-6">
               <a
                 href={`mailto:lululuthfiah54@gmail.com?subject=${encodeURIComponent(
                   `Code Walkthrough Request — ${privateRepoProject.title}`
                 )}`}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E1B38] bg-[#1E1B38] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-[3px_4px_0px_#1E1B38] transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E1B38] bg-[#1E1B38] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-[3px_4px_0px_#1E1B38] transition-transform hover:-translate-y-0.5"
               >
                 <span>Request Walkthrough</span>
                 <span>↗</span>

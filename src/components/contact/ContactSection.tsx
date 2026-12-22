@@ -67,11 +67,11 @@ export function ContactSection({ data }: ContactSectionProps) {
   return (
     <section
       id={data.sectionId}
-      className="relative w-full pt-20 pb-12 text-[#1E1B38] sm:pt-28"
+      className="relative w-full pt-16 pb-28 text-[#1E1B38] sm:pt-24 md:pb-12"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-6 sm:px-10 md:pl-28 md:pr-12">
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-8 md:pl-28 md:pr-12">
         {/* Main Contact Card — Gradasi Pink Phoning & Putih */}
-        <div className="relative overflow-hidden rounded-[34px] border-[3px] border-[#1E1B38] bg-gradient-to-br from-white via-[#FDECEF] to-[#F9D0CE] p-8 shadow-[8px_10px_0px_#1E1B38] sm:p-12 lg:p-14">
+        <div className="relative overflow-hidden rounded-[28px] border-[3px] border-[#1E1B38] bg-gradient-to-br from-white via-[#FDECEF] to-[#F9D0CE] p-5 shadow-[6px_8px_0px_#1E1B38] sm:rounded-[34px] sm:p-10 lg:p-14 lg:shadow-[8px_10px_0px_#1E1B38]">
           {/* Aksen Soft Pink Blob di Pojok Kanan Atas */}
           <div
             aria-hidden="true"
@@ -198,13 +198,13 @@ export function ContactSection({ data }: ContactSectionProps) {
                 <span>{data.emailLabel}</span>
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center gap-3">
+              <div className="mt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href={`mailto:${data.email}`}
-                  className="group inline-flex items-center gap-2.5 break-all text-2xl font-extrabold tracking-tight text-[#1E1B38] transition-colors hover:text-[#9D2A62] sm:text-4xl lg:text-[42px]"
+                  className="group inline-flex max-w-full items-center gap-1.5 whitespace-nowrap text-[17px] font-extrabold tracking-tight text-[#1E1B38] transition-colors hover:text-[#9D2A62] sm:text-3xl lg:text-[40px]"
                 >
                   <span>{data.email}</span>
-                  <span className="inline-block text-xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:text-2xl">
+                  <span className="inline-block shrink-0 text-base transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:text-2xl">
                     ↗
                   </span>
                 </a>
@@ -212,7 +212,7 @@ export function ContactSection({ data }: ContactSectionProps) {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="rounded-full border-[1.5px] border-[#1E1B38] bg-white px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#1E1B38] shadow-[2px_3px_0px_#1E1B38] transition-colors hover:bg-[#F9D0CE]"
+                  className="shrink-0 rounded-full border-[1.5px] border-[#1E1B38] bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#1E1B38] shadow-[2px_3px_0px_#1E1B38] transition-colors hover:bg-[#F9D0CE] sm:px-3.5 sm:text-[11px]"
                 >
                   {copied ? "COPIED ✓" : "COPY"}
                 </button>
