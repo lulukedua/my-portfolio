@@ -6,7 +6,7 @@ import { CONTACT_DATA } from "@/data/contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full text-[#1E1B38]">
+    <main className="min-h-screen w-full overflow-x-clip text-[#1E1B38]">
       <OverviewSection />
       <AboutSection />
       <ProjectsSection />

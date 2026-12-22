@@ -18,11 +18,11 @@ export default function OverviewSection({
   return (
     <section
       id={data.sectionId}
-      className="relative mx-auto flex min-h-screen max-w-6xl items-start px-6 pb-16 pt-0 md:pl-28 md:pr-10"
+      className="relative mx-auto flex min-h-[100svh] w-full max-w-[1400px] items-center overflow-x-clip px-5 pb-16 pt-0 sm:px-10 md:pl-28 md:pr-12"
     >
-      <div className="grid w-full grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-8">
+      <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
         {/* Kolom Kiri — Oval Badge (sedikit overlap) → Headline → Draggable Tech → CTA CV */}
-        <div className="relative z-30 flex flex-col justify-center pt-14 sm:pt-20 lg:col-span-7 lg:min-h-screen lg:py-0">
+        <div className="relative z-30 flex flex-col justify-center pt-14 sm:pt-20 lg:col-span-7 lg:py-0">
           <div className="relative z-20 -mb-4 self-start sm:-mb-6">
             <OvalNameBadge name={data.badgeName} role={data.badgeRole} />
           </div>
