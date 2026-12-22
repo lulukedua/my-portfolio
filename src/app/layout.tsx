@@ -26,6 +26,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const verif = process.env.GoogleSiteVerification
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://luthfiah.space"),
   title: {
@@ -83,6 +85,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  verification: {
+    google:verif,
   },
 };
 
